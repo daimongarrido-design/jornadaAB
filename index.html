@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Jornadas Águia Branca</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-container" id="login-container">
+  <h1>Login</h1>
+  <input type="text" id="matricula" placeholder="Matrícula">
+  <input type="password" id="senha" placeholder="Senha">
+  <button onclick="login()">Entrar</button>
+</div>
+
+<div class="app-container" id="app-container" style="display:none;">
+  <h1>Bem-vindo, <span id="user-info"></span></h1>
+
+  <!-- Botão iniciar jornada -->
+  <div id="inicio-jornada">
+    <button onclick="iniciarJornada()">➕ Iniciar Jornada</button>
+  </div>
+
+  <!-- Filtro de jornadas -->
+  <div id="filtro-jornadas">
+    <h2>Filtrar Jornadas</h2>
+    <input type="text" id="filtroData" placeholder="Data (AAAA-MM-DD)">
+    <input type="text" id="filtroDestino" placeholder="Destino">
+    <input type="text" id="filtroCarro" placeholder="Carro">
+    <button onclick="aplicarFiltro()">Filtrar</button>
+    <button onclick="resetFiltro()">Resetar</button>
+    <button onclick="exportarTodasJornadas()">Exportar Todas para CSV</button>
+  </div>
+
+  <!-- Lista de jornadas -->
+  <div id="jornadas-salvas">
+    <h2>Minhas Jornadas</h2>
+    <div id="listaJornadas"></div>
+  </div>
+
+  <!-- Gerenciamento de usuários (visível apenas para master) -->
+  <div id="user-management" style="display:none;">
+    <h2>Gerenciamento de Usuários (Master)</h2>
+    <div>
+      <input type="text" id="novoUsuarioMatricula" placeholder="Matrícula">
+      <input type="text" id="novoUsuarioNome" placeholder="Nome">
+      <input type="password" id="novoUsuarioSenha" placeholder="Senha">
+      <button onclick="adicionarUsuario()">Adicionar Usuário</button>
+    </div>
+    <div>
+      <h3>Usuários existentes</h3>
+      <ul id="listaUsuarios"></ul>
+    </div>
+  </div>
+
+  <!-- Template de card de jornada -->
+  <div class="jornada-card" style="display:none;" id="jornada-template">
+    <h3 class="jornada-titulo"></h3>
+    <p>Status: <span class="status-jornada"></span></p>
+    <div class="abas">
+      <button class="aba-btn active" data-fase="0">Cadastro</button>
+      <button class="aba-btn" data-fase="1">Pré Viagem</button>
+      <button class="aba-btn" data-fase="2">Viagem</button>
+      <button class="aba-btn" data-fase="3">Destino</button>
+      <button class="aba-btn" data-fase="4">Retorno</button>
+    </div>
+    <div class="conteudo-fase" data-fase="0"></div>
+    <div class="conteudo-fase" data-fase="1" style="display:none;"></div>
+    <div class="conteudo-fase" data-fase="2" style="display:none;"></div>
+    <div class="conteudo-fase" data-fase="3" style="display:none;"></div>
+    <div class="conteudo-fase" data-fase="4" style="display:none;"></div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
